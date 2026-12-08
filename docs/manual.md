@@ -5,7 +5,7 @@ Press q to leave. One topic only: term --manual fzf
 ## zoxide (jump between folders)
     cd proj            jump to the best match you have visited
     cd dot files       match several words
-    cdi                pick the folder from a list
+    zi                 pick the folder from a list
     cd -               go back to the previous folder
 
 ## fzf (fuzzy finder)
