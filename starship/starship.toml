@@ -1,0 +1,38 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = "$git_branch $directory $git_status $custom\n$cmd_duration $character"
+
+[character]
+success_symbol = '[➜](bold #F38BA8)'
+error_symbol = '[✖](bold #E64553)'
+
+[directory]
+truncation_length = 3
+style = "bold #F38BA8"
+format = "[$path]($style)[$read_only]($read_only_style)"
+
+[cmd_duration]
+format = "[⏱ $duration]($style)"
+style = "#EBA0AC"
+
+[git_branch]
+format = "[$branch $symbol]($style)"
+symbol = ""
+style = "#E64553"
+
+[git_status]
+format = "|$stashed$staged$untracked$modified$deleted$ahead_behind"
+stashed = "@${count}|"
+staged = "+${count}|"
+untracked = "^${count}|"
+modified = "!${count}|"
+deleted = "✘${count}|"
+ahead = "[⇡${count}](#EBA0AC)|"
+behind = "[⇣${count}](#E64553)"
+diverged = "[⇡${ahead_count}](#EBA0AC)|[⇣${behind_count}](#E64553)"
+
+[custom.git_user]
+command = "git config user.email"
+when = "git rev-parse --is-inside-work-tree 2>/dev/null"
+format = "[$output]($style) "
+style = "#EBA0AC"
