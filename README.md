@@ -69,7 +69,10 @@ The script installs automatically on Fedora and macOS only. Elsewhere:
 - fzf key bindings: Ctrl+R, Ctrl+T, Alt+C
 - `term --manual`: a cheat sheet for all the tools, available from any folder
 - Prompt with git branch, change counts, git email and command duration
-- Claude Code status line: model, folder, git, context, cost and usage limits
+- Claude Code status line: model, folder, git, context tokens, cost and usage limits
+- A desktop notification, named after the project folder, when Claude Code needs you
+- Catppuccin Mocha colors in fzf, bat, delta, eza, tmux and the zsh plugins
+- Git shortcuts: `git st` and `git lg`
 - Borderless, semi-transparent Alacritty window; Shift+Enter sends a new line in apps that support it
 
 ## Changing the config
@@ -83,6 +86,8 @@ Edit the files as usual, then commit in this folder.
 | `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `bin/term`                 | `~/.local/bin/term`                  |
 | `claude/statusline.sh`     | `~/.claude/statusline.sh`            |
+| `claude/notify.sh`         | `~/.claude/notify.sh`                |
+| `tmux/tmux.conf`           | `~/.config/tmux/tmux.conf`           |
 
 On macOS, `alacritty/alacritty.toml` is linked to `~/.config/alacritty/base.toml`, and
 `alacritty/macos.toml` (Mac-only settings, which import it) to `~/.config/alacritty/alacritty.toml`.

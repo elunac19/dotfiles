@@ -25,6 +25,14 @@ autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
+# Catppuccin Mocha colors
+export BAT_THEME="Catppuccin Mocha"
+export FZF_DEFAULT_OPTS="--color=fg:#cdd6f4,fg+:#cdd6f4,bg+:#313244,hl:#f38ba8,hl+:#f38ba8 \
+--color=info:#cba6f7,prompt:#cba6f7,pointer:#f5e0dc,marker:#b4befe,spinner:#f5e0dc,header:#f38ba8,border:#6c7086"
+# eza: folders blue, programs green, links teal, dates gray
+export EZA_COLORS="di=38;2;137;180;250:ex=38;2;166;227;161:ln=38;2;148;226;213:da=38;2;147;153;178"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#6c7086"
+
 # fzf: Ctrl+R history, Ctrl+T files, Alt+C folders
 command -v fzf >/dev/null && source <(fzf --zsh)
 
@@ -40,3 +48,11 @@ eval "$(zoxide init zsh)"   # after everything that adds shell hooks
 
 # Syntax highlighting must be sourced last
 load_plugin zsh-syntax-highlighting
+typeset -A ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[command]="fg=#a6e3a1"
+ZSH_HIGHLIGHT_STYLES[builtin]="fg=#a6e3a1"
+ZSH_HIGHLIGHT_STYLES[alias]="fg=#a6e3a1"
+ZSH_HIGHLIGHT_STYLES[function]="fg=#a6e3a1"
+ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=#f38ba8"
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=#f9e2af"
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=#f9e2af"

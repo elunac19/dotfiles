@@ -10,15 +10,19 @@ GRAY='108;112;134'
 paint() { printf '\033[38;2;%sm%s\033[0m' "$1" "$2"; }
 SEP=" $(paint "$GRAY" '│') "
 
-IFS=$'\037' read -r model effort dir ctx cost five five_at week week_at < <(
+IFS=$'\037' read -r model effort dir ctx cost five five_at week week_at used size < <(
   jq -r '[
     .model.display_name, .effort.level, (.workspace.current_dir // .cwd),
-    (.context_window.used_percentage | numbers | floor),
+    ((.context_window.used_percentage | numbers | floor) // null),
     .cost.total_cost_usd,
-    (.rate_limits.five_hour.used_percentage | numbers | floor),
+    ((.rate_limits.five_hour.used_percentage | numbers | floor) // null),
     .rate_limits.five_hour.resets_at,
-    (.rate_limits.seven_day.used_percentage | numbers | floor),
-    .rate_limits.seven_day.resets_at
+    ((.rate_limits.seven_day.used_percentage | numbers | floor) // null),
+    .rate_limits.seven_day.resets_at,
+    (.context_window | (.current_usage | objects
+        | .input_tokens + .cache_creation_input_tokens + .cache_read_input_tokens)
+      // .total_input_tokens // null),
+    .context_window.context_window_size
   ] | map(. // "" | tostring | gsub("[[:cntrl:]]"; "")) | join("\u001f")'
 )
 
@@ -37,6 +41,13 @@ left() {
   if   (( s >= 86400 )); then echo "$(( s / 86400 ))d$(( s % 86400 / 3600 ))h"
   elif (( s >= 3600 ));  then echo "$(( s / 3600 ))h$(( s % 3600 / 60 ))m"
   else echo "$(( s / 60 ))m"; fi
+}
+
+# token count: 842, 84k or 1.0M
+tokens() {
+  if   (( $1 >= 1000000 )); then echo "$(( $1 / 1000000 )).$(( $1 % 1000000 / 100000 ))M"
+  elif (( $1 >= 1000 ));    then echo "$(( $1 / 1000 ))k"
+  else echo "$1"; fi
 }
 
 # limit <label> <percent> <reset epoch>
@@ -64,6 +75,7 @@ if [[ $dir ]]; then
 fi
 
 [[ $ctx ]]  && line+="$SEP$(paint "$TEXT" 'context ')$(paint "$(level "$ctx")" "$ctx%")"
+[[ $ctx && $used && $size ]] && line+=" $(paint "$GRAY" "$(tokens "$used")/$(tokens "$size") tokens")"
 [[ $cost ]] && line+="$SEP$(paint "$GRAY" "\$$(LC_ALL=C printf '%.2f' "$cost")")"
 printf '%s' "$line"
 

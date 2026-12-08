@@ -16,7 +16,7 @@ install_macos() {
 
 install_packages() {
   sudo dnf install -y zsh alacritty zoxide fzf eza bat git curl tar xz fontconfig util-linux-user \
-    zsh-autosuggestions zsh-syntax-highlighting ripgrep fd-find git-delta tmux jq
+    zsh-autosuggestions zsh-syntax-highlighting ripgrep fd-find git-delta tmux jq libnotify
 }
 
 install_starship() {
@@ -74,6 +74,8 @@ else
 fi
 link bin/term                 "$HOME/.local/bin/term"
 link claude/statusline.sh     "$HOME/.claude/statusline.sh"
+link claude/notify.sh         "$HOME/.claude/notify.sh"
+link tmux/tmux.conf           "$HOME/.config/tmux/tmux.conf"
 
 # Turn on the Claude Code status line, keeping any one you already have
 settings="$HOME/.claude/settings.json"
@@ -81,6 +83,12 @@ if command -v jq >/dev/null; then
   [ -s "$settings" ] || echo '{}' >"$settings"
   if jq -e 'has("statusLine") | not' "$settings" >/dev/null; then
     updated="$(jq '.statusLine = {type: "command", command: "~/.claude/statusline.sh", refreshInterval: 60}' "$settings")"
+    printf '%s\n' "$updated" >"$settings"
+  fi
+  # Desktop notification when Claude needs you, added next to any hooks you have
+  if ! grep -q 'notify\.sh' "$settings"; then
+    updated="$(jq '.hooks.Notification += [{matcher: "permission_prompt|idle_prompt|elicitation_dialog",
+      hooks: [{type: "command", command: "~/.claude/notify.sh"}]}]' "$settings")"
     printf '%s\n' "$updated" >"$settings"
   fi
 fi

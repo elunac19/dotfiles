@@ -46,6 +46,20 @@ Press q to leave. One topic only: term --manual fzf
     git show           same for a commit
     n / N              next or previous file
 
+## claude (inside and around Claude Code)
+    ! git lg                  run a shell command inside a session
+    ! eza --tree -L 2         file tree inside a session
+    claude --bg "task"        start a session in the background
+    claude agents             list and manage background sessions
+    claude attach <name>      open one of them
+    claude -w <name>          new session in its own git worktree
+    claude -n <name>          name a session
+    claude -c                 continue the last conversation
+
+## git shortcuts
+    git st             short status
+    git lg             last 20 commits as a graph
+
 ## tmux (panes and sessions)
     tmux               start a session
     Ctrl+B then %      split left and right
