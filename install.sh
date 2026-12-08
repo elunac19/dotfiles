@@ -8,7 +8,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FONT_DIR="$HOME/.local/share/fonts/MesloLGS"
 
 install_packages() {
-  sudo dnf install -y zsh alacritty zoxide fzf eza bat git curl tar xz fontconfig
+  sudo dnf install -y zsh alacritty zoxide fzf eza bat git curl tar xz fontconfig util-linux-user
 }
 
 install_starship() {
@@ -42,6 +42,7 @@ link() {
 }
 
 if [ "${1:-}" != "--link" ]; then
+  command -v dnf >/dev/null || { echo "Automatic install needs Fedora (dnf). See \"Manual setup\" in README.md." >&2; exit 1; }
   install_packages
   install_starship
   install_font
