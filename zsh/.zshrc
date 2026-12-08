@@ -41,6 +41,7 @@ load_plugin zsh-autosuggestions
 
 alias ls="eza --icons -l --no-filesize --no-permissions --no-user --sort=modified --reverse --grid"
 alias lt="eza --icons -l --ignore-glob 'node_modules|.git|content' --no-permissions --no-filesize --no-user --tree --level=2 --sort=modified --reverse"
+alias tre="eza --tree --level=2 --git-ignore --icons"   # file tree, skips ignored files
 alias cd="z"
 
 eval "$(starship init zsh)"

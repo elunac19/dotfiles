@@ -75,6 +75,7 @@ fi
 link bin/term                 "$HOME/.local/bin/term"
 link claude/statusline.sh     "$HOME/.claude/statusline.sh"
 link claude/notify.sh         "$HOME/.claude/notify.sh"
+link claude/CLAUDE.md         "$HOME/.claude/CLAUDE.md"
 link tmux/tmux.conf           "$HOME/.config/tmux/tmux.conf"
 
 # Turn on the Claude Code status line, keeping any one you already have
@@ -85,6 +86,9 @@ if command -v jq >/dev/null; then
     updated="$(jq '.statusLine = {type: "command", command: "~/.claude/statusline.sh", refreshInterval: 60}' "$settings")"
     printf '%s\n' "$updated" >"$settings"
   fi
+  # No AI attribution lines in commits or pull requests
+  updated="$(jq '.attribution = {commit: "", pr: ""}' "$settings")"
+  printf '%s\n' "$updated" >"$settings"
   # Desktop notification when Claude needs you, added next to any hooks you have
   if ! grep -q 'notify\.sh' "$settings"; then
     updated="$(jq '.hooks.Notification += [{matcher: "permission_prompt|idle_prompt|elicitation_dialog",

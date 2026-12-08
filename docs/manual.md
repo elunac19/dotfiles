@@ -29,7 +29,9 @@ Press q to leave. One topic only: term --manual fzf
 
 ## eza (list files)
     ls                 grid with icons, sorted by date
-    lt                 two-level tree
+    lt                 two-level tree, sorted by date
+    tre                two-level tree, skips git-ignored files
+    tre -L 4           go deeper
 
 ## bat (view files)
     bat file           show with syntax highlighting
@@ -48,7 +50,7 @@ Press q to leave. One topic only: term --manual fzf
 
 ## claude (inside and around Claude Code)
     ! git lg                  run a shell command inside a session
-    ! eza --tree -L 2         file tree inside a session
+    ! tre                     file tree inside a session
     claude --bg "task"        start a session in the background
     claude agents             list and manage background sessions
     claude attach <name>      open one of them
