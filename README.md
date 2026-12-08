@@ -41,7 +41,7 @@ On macOS the font is larger (13) and the left Option key acts as Alt.
 
 The script installs automatically on Fedora and macOS only. Elsewhere:
 
-1. With your package manager, install `zsh`, `alacritty`, `zoxide`, `fzf`, `eza`, `bat`, `git`, `curl`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `ripgrep`, `fd`, `git-delta` and `tmux`.
+1. With your package manager, install `zsh`, `alacritty`, `zoxide`, `fzf`, `eza`, `bat`, `git`, `curl`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `ripgrep`, `fd`, `git-delta`, `tmux` and `jq`.
    Package names vary. The two zsh plugins are loaded from `/usr/share/<name>/`; adjust `zsh/.zshrc` if yours differ.
 2. Install Starship:
 
@@ -69,6 +69,7 @@ The script installs automatically on Fedora and macOS only. Elsewhere:
 - fzf key bindings: Ctrl+R, Ctrl+T, Alt+C
 - `term --manual`: a cheat sheet for all the tools, available from any folder
 - Prompt with git branch, change counts, git email and command duration
+- Claude Code status line: model, folder, git, context, cost and usage limits
 - Borderless, semi-transparent Alacritty window; Shift+Enter sends a new line in apps that support it
 
 ## Changing the config
@@ -81,6 +82,7 @@ Edit the files as usual, then commit in this folder.
 | `starship/starship.toml`   | `~/.config/starship.toml`            |
 | `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `bin/term`                 | `~/.local/bin/term`                  |
+| `claude/statusline.sh`     | `~/.claude/statusline.sh`            |
 
 On macOS, `alacritty/alacritty.toml` is linked to `~/.config/alacritty/base.toml`, and
 `alacritty/macos.toml` (Mac-only settings, which import it) to `~/.config/alacritty/alacritty.toml`.

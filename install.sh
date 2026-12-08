@@ -9,14 +9,14 @@ FONT_DIR="$HOME/.local/share/fonts/MesloLGS"
 
 install_macos() {
   command -v brew >/dev/null || { echo "Install Homebrew first (https://brew.sh), then run this again." >&2; exit 1; }
-  brew install starship zoxide fzf eza bat ripgrep fd git-delta tmux \
+  brew install starship zoxide fzf eza bat ripgrep fd git-delta tmux jq \
     zsh-autosuggestions zsh-syntax-highlighting
   brew install --cask font-meslo-lg-nerd-font
 }
 
 install_packages() {
   sudo dnf install -y zsh alacritty zoxide fzf eza bat git curl tar xz fontconfig util-linux-user \
-    zsh-autosuggestions zsh-syntax-highlighting ripgrep fd-find git-delta tmux
+    zsh-autosuggestions zsh-syntax-highlighting ripgrep fd-find git-delta tmux jq
 }
 
 install_starship() {
@@ -73,6 +73,17 @@ else
   link alacritty/alacritty.toml "$HOME/.config/alacritty/alacritty.toml"
 fi
 link bin/term                 "$HOME/.local/bin/term"
+link claude/statusline.sh     "$HOME/.claude/statusline.sh"
+
+# Turn on the Claude Code status line, keeping any one you already have
+settings="$HOME/.claude/settings.json"
+if command -v jq >/dev/null; then
+  [ -s "$settings" ] || echo '{}' >"$settings"
+  if jq -e 'has("statusLine") | not' "$settings" >/dev/null; then
+    updated="$(jq '.statusLine = {type: "command", command: "~/.claude/statusline.sh", refreshInterval: 60}' "$settings")"
+    printf '%s\n' "$updated" >"$settings"
+  fi
+fi
 
 # Add the delta settings to git without replacing your own git config
 if command -v delta >/dev/null &&
