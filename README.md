@@ -16,9 +16,25 @@ Then log out and back in (so zsh becomes your shell) and open Alacritty.
 Existing config files are renamed to `*.bak.<date>`. Keep the folder where it is:
 your configs are links into it.
 
+## macOS
+
+1. Install [Homebrew](https://brew.sh).
+2. Get the repository and run the script:
+
+       git clone <repository-url> ~/Projects/dotfiles
+       cd ~/Projects/dotfiles
+       ./install.sh
+
+3. Install Alacritty from its [releases page](https://github.com/alacritty/alacritty/releases/latest)
+   (the `.dmg` file). Homebrew disabled its Alacritty package because the app fails Apple's
+   Gatekeeper check, so macOS blocks the first launch. If you trust the download, allow it in
+   System Settings, Privacy & Security.
+
+On macOS the font is larger (13) and the left Option key acts as Alt.
+
 ## Manual setup (other Linux distributions)
 
-The script's automatic install is Fedora only. Elsewhere:
+The script installs automatically on Fedora and macOS only. Elsewhere:
 
 1. With your package manager, install `zsh`, `alacritty`, `zoxide`, `fzf`, `eza`, `bat`, `git`, `curl`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `ripgrep`, `fd`, `git-delta` and `tmux`.
    Package names vary. The two zsh plugins are loaded from `/usr/share/<name>/`; adjust `zsh/.zshrc` if yours differ.

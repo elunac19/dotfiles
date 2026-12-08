@@ -22,7 +22,7 @@ case "${1:-}" in
     if [ -z "${2:-}" ]; then
       show <"$MANUAL"
     else
-      section="$(awk -v t="${2,,}" '/^## /{p = index(tolower($0), t) > 0} p' "$MANUAL")"
+      section="$(awk -v t="$(printf '%s' "$2" | tr '[:upper:]' '[:lower:]')" '/^## /{p = index(tolower($0), t) > 0} p' "$MANUAL")"
       [ -n "$section" ] || { echo "No topic '$2'." >&2; usage >&2; exit 1; }
       printf '%s\n' "$section" | show
     fi

@@ -1,0 +1,10 @@
+# macOS: the shared config plus Mac-only settings
+[general]
+import = ["~/.config/alacritty/base.toml"]
+
+[font]
+size = 13
+
+[window]
+# Left Option acts as Alt (for Alt+C); right Option still types accents
+option_as_alt = "OnlyLeft"

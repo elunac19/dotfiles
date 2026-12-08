@@ -1,4 +1,18 @@
+# Homebrew (macOS)
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  [[ -x $brew ]] && eval "$($brew shellenv)" && break
+done
+unset brew
+
 export PATH="$HOME/.local/bin:$PATH"
+
+# Load a zsh plugin from Homebrew or the system, if installed
+load_plugin() {
+  local dir
+  for dir in ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share} /usr/share; do
+    [[ -r $dir/$1/$1.zsh ]] && source $dir/$1/$1.zsh && return
+  done
+}
 
 # Historial
 HISTFILE="$HOME/.zsh_history"
@@ -15,8 +29,7 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 command -v fzf >/dev/null && source <(fzf --zsh)
 
 # Suggestions from history (accept with right arrow)
-[[ -r /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] &&
-  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+load_plugin zsh-autosuggestions
 
 alias ls="eza --icons -l --no-filesize --no-permissions --no-user --sort=modified --reverse --grid"
 alias lt="eza --icons -l --ignore-glob 'node_modules|.git|content' --no-permissions --no-filesize --no-user --tree --level=2 --sort=modified --reverse"
@@ -26,5 +39,4 @@ eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"   # after everything that adds shell hooks
 
 # Syntax highlighting must be sourced last
-[[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
-  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+load_plugin zsh-syntax-highlighting

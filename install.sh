@@ -1,11 +1,18 @@
 #!/usr/bin/env bash
-# Set up the terminal on Fedora.
+# Set up the terminal on Fedora or macOS.
 #   ./install.sh          install tools and font, then link configs
 #   ./install.sh --link   only link configs
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FONT_DIR="$HOME/.local/share/fonts/MesloLGS"
+
+install_macos() {
+  command -v brew >/dev/null || { echo "Install Homebrew first (https://brew.sh), then run this again." >&2; exit 1; }
+  brew install starship zoxide fzf eza bat ripgrep fd git-delta tmux \
+    zsh-autosuggestions zsh-syntax-highlighting
+  brew install --cask font-meslo-lg-nerd-font
+}
 
 install_packages() {
   sudo dnf install -y zsh alacritty zoxide fzf eza bat git curl tar xz fontconfig util-linux-user \
@@ -42,16 +49,29 @@ link() {
   echo "linked $dest -> $src"
 }
 
+OS="$(uname -s)"
+
 if [ "${1:-}" != "--link" ]; then
-  command -v dnf >/dev/null || { echo "Automatic install needs Fedora (dnf). See \"Manual setup\" in README.md." >&2; exit 1; }
-  install_packages
-  install_starship
-  install_font
+  if [ "$OS" = Darwin ]; then
+    install_macos
+  elif command -v dnf >/dev/null; then
+    install_packages
+    install_starship
+    install_font
+  else
+    echo "Automatic install needs Fedora or macOS. See \"Manual setup\" in README.md." >&2
+    exit 1
+  fi
 fi
 
 link zsh/.zshrc               "$HOME/.zshrc"
 link starship/starship.toml   "$HOME/.config/starship.toml"
-link alacritty/alacritty.toml "$HOME/.config/alacritty/alacritty.toml"
+if [ "$OS" = Darwin ]; then
+  link alacritty/alacritty.toml "$HOME/.config/alacritty/base.toml"
+  link alacritty/macos.toml     "$HOME/.config/alacritty/alacritty.toml"
+else
+  link alacritty/alacritty.toml "$HOME/.config/alacritty/alacritty.toml"
+fi
 link bin/term                 "$HOME/.local/bin/term"
 
 # Add the delta settings to git without replacing your own git config
@@ -60,7 +80,10 @@ if command -v delta >/dev/null &&
   git config --global --add include.path "$REPO/git/delta.gitconfig"
 fi
 
-if [ "${1:-}" != "--link" ] && [ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]; then
+if [ "$OS" = Linux ] && [ "${1:-}" != "--link" ] && [ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]; then
   chsh -s "$(command -v zsh)"
+fi
+if [ "$OS" = Darwin ] && [ ! -d /Applications/Alacritty.app ]; then
+  echo "Alacritty is not installed. See \"macOS\" in README.md."
 fi
 echo "Done. Open a new terminal."
