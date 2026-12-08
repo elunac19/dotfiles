@@ -1,7 +1,7 @@
 # dotfiles
 
 A terminal setup: Alacritty, zsh and Starship with Catppuccin Mocha style colors,
-plus zoxide, eza, fzf, bat and the MesloLGS Nerd Font.
+plus zoxide, eza, fzf, bat, ripgrep, fd, git-delta, tmux and the MesloLGS Nerd Font.
 
 ## Quick install (Fedora)
 
@@ -20,7 +20,8 @@ your configs are links into it.
 
 The script's automatic install is Fedora only. Elsewhere:
 
-1. With your package manager, install `zsh`, `alacritty`, `zoxide`, `fzf`, `eza`, `bat`, `git` and `curl`.
+1. With your package manager, install `zsh`, `alacritty`, `zoxide`, `fzf`, `eza`, `bat`, `git`, `curl`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `ripgrep`, `fd`, `git-delta` and `tmux`.
+   Package names vary. The two zsh plugins are loaded from `/usr/share/<name>/`; adjust `zsh/.zshrc` if yours differ.
 2. Install Starship:
 
        mkdir -p ~/.local/bin
@@ -43,7 +44,9 @@ The script's automatic install is Fedora only. Elsewhere:
 - `ls`: eza grid with icons, sorted by modification time
 - `lt`: two-level tree
 - `cd`: zoxide, so `cd proj` jumps to a folder you have visited before
-- Tab completion and a shared history of 10,000 commands
+- Tab completion menu, history suggestions, syntax highlighting and a shared history of 10,000 commands
+- fzf key bindings: Ctrl+R, Ctrl+T, Alt+C
+- `term --manual`: a cheat sheet for all the tools, available from any folder
 - Prompt with git branch, change counts, git email and command duration
 - Borderless, semi-transparent Alacritty window; Shift+Enter sends a new line in apps that support it
 
@@ -56,3 +59,4 @@ Edit the files as usual, then commit in this folder.
 | `zsh/.zshrc`               | `~/.zshrc`                           |
 | `starship/starship.toml`   | `~/.config/starship.toml`            |
 | `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
+| `bin/term`                 | `~/.local/bin/term`                  |

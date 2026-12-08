@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# term --manual [topic]: show the terminal cheat sheet
+set -euo pipefail
+MANUAL="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../docs/manual.md"
+
+usage() {
+  echo "Usage: term --manual [topic]"
+  echo "Topics:"
+  sed -n 's/^## /  /p' "$MANUAL"
+}
+
+show() {
+  if command -v bat >/dev/null; then
+    bat --language=markdown --style=plain
+  else
+    cat
+  fi
+}
+
+case "${1:-}" in
+  -m | --manual)
+    if [ -z "${2:-}" ]; then
+      show <"$MANUAL"
+    else
+      section="$(awk -v t="${2,,}" '/^## /{p = index(tolower($0), t) > 0} p' "$MANUAL")"
+      [ -n "$section" ] || { echo "No topic '$2'." >&2; usage >&2; exit 1; }
+      printf '%s\n' "$section" | show
+    fi
+    ;;
+  "" | -h | --help) usage ;;
+  *) usage >&2; exit 1 ;;
+esac

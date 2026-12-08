@@ -8,7 +8,8 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FONT_DIR="$HOME/.local/share/fonts/MesloLGS"
 
 install_packages() {
-  sudo dnf install -y zsh alacritty zoxide fzf eza bat git curl tar xz fontconfig util-linux-user
+  sudo dnf install -y zsh alacritty zoxide fzf eza bat git curl tar xz fontconfig util-linux-user \
+    zsh-autosuggestions zsh-syntax-highlighting ripgrep fd-find git-delta tmux
 }
 
 install_starship() {
@@ -51,6 +52,13 @@ fi
 link zsh/.zshrc               "$HOME/.zshrc"
 link starship/starship.toml   "$HOME/.config/starship.toml"
 link alacritty/alacritty.toml "$HOME/.config/alacritty/alacritty.toml"
+link bin/term                 "$HOME/.local/bin/term"
+
+# Add the delta settings to git without replacing your own git config
+if command -v delta >/dev/null &&
+  ! git config --global --get-all include.path | grep -qxF "$REPO/git/delta.gitconfig"; then
+  git config --global --add include.path "$REPO/git/delta.gitconfig"
+fi
 
 if [ "${1:-}" != "--link" ] && [ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]; then
   chsh -s "$(command -v zsh)"
