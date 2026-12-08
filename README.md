@@ -1,12 +1,15 @@
 # dotfiles
 
-A terminal setup: Alacritty, zsh and Starship with Catppuccin Mocha style colors,
+A terminal setup for Fedora and macOS: Alacritty, zsh and Starship on a dark gray, transparent
+background with Catppuccin Mocha style accents,
 plus zoxide, eza, fzf, bat, ripgrep, fd, git-delta, tmux and the MesloLGS Nerd Font.
+
+Jump to [Fedora](#quick-install-fedora), [macOS](#macos) or [other Linux](#manual-setup-other-linux-distributions).
 
 ## Quick install (Fedora)
 
     sudo dnf install -y git
-    git clone <repository-url> ~/Projects/dotfiles
+    git clone https://github.com/elunac19/dotfiles.git ~/Projects/dotfiles
     cd ~/Projects/dotfiles
     ./install.sh
 
@@ -18,10 +21,10 @@ your configs are links into it.
 
 ## macOS
 
-1. Install [Homebrew](https://brew.sh).
+1. Install [Homebrew](https://brew.sh), and follow the "Next steps" it prints. This also gives you `git`.
 2. Get the repository and run the script:
 
-       git clone <repository-url> ~/Projects/dotfiles
+       git clone https://github.com/elunac19/dotfiles.git ~/Projects/dotfiles
        cd ~/Projects/dotfiles
        ./install.sh
 
@@ -29,6 +32,8 @@ your configs are links into it.
    (the `.dmg` file). Homebrew disabled its Alacritty package because the app fails Apple's
    Gatekeeper check, so macOS blocks the first launch. If you trust the download, allow it in
    System Settings, Privacy & Security.
+
+Then quit and reopen Alacritty. zsh is already the default shell on macOS.
 
 On macOS the font is larger (13) and the left Option key acts as Alt.
 
@@ -76,3 +81,6 @@ Edit the files as usual, then commit in this folder.
 | `starship/starship.toml`   | `~/.config/starship.toml`            |
 | `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `bin/term`                 | `~/.local/bin/term`                  |
+
+On macOS, `alacritty/alacritty.toml` is linked to `~/.config/alacritty/base.toml`, and
+`alacritty/macos.toml` (Mac-only settings, which import it) to `~/.config/alacritty/alacritty.toml`.

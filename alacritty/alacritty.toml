@@ -16,15 +16,15 @@ mods = "Shift"
 chars = "\u001B\r"
 
 [colors.primary]
-background = "#1E1E2E"
+background = "#121212"
 foreground = "#CDD6F4"
 
 [colors.cursor]
-text = "#1E1E2E"
+text = "#121212"
 cursor = "#F38BA8"
 
 [colors.selection]
-text = "#1E1E2E"
+text = "#121212"
 background = "#F38BA8"
 
 [colors.normal]

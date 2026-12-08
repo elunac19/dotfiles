@@ -11,7 +11,7 @@ Press q to leave. One topic only: term --manual fzf
 ## fzf (fuzzy finder)
     Ctrl+R             search command history
     Ctrl+T             insert a file path into the command
-    Alt+C              pick a folder and go into it
+    Alt+C              pick a folder and go into it (macOS: left Option+C)
     vim **<Tab>        fuzzy-complete a path
 
 ## ripgrep (search inside files)
