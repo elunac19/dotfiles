@@ -72,6 +72,7 @@ The script installs automatically on Fedora and macOS only. Elsewhere:
 - Claude Code status line: model, folder, git, context tokens, cost and usage limits
 - A desktop notification, named after the project folder, when Claude Code needs you
 - Catppuccin Mocha colors in fzf, bat, delta, eza, tmux and the zsh plugins
+- `tmux-project`: opens a tmux workspace for a folder, with a work pane, a terminal and a live commit graph
 - Git shortcuts: `git st` and `git lg`; `tre` for a file tree
 - Global Claude Code git rules (`claude/CLAUDE.md`): commit format and no AI attribution lines
 - Borderless, semi-transparent Alacritty window; Shift+Enter sends a new line in apps that support it
@@ -86,6 +87,7 @@ Edit the files as usual, then commit in this folder.
 | `starship/starship.toml`   | `~/.config/starship.toml`            |
 | `alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `bin/term`                 | `~/.local/bin/term`                  |
+| `bin/tmux-project`         | `~/.local/bin/tmux-project`          |
 | `claude/statusline.sh`     | `~/.claude/statusline.sh`            |
 | `claude/notify.sh`         | `~/.claude/notify.sh`                |
 | `claude/CLAUDE.md`         | `~/.claude/CLAUDE.md`                |

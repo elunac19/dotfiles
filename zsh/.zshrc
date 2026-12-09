@@ -33,6 +33,12 @@ export FZF_DEFAULT_OPTS="--color=fg:#cdd6f4,fg+:#cdd6f4,bg+:#313244,hl:#f38ba8,h
 export EZA_COLORS="di=38;2;137;180;250:ex=38;2;166;227;161:ln=38;2;148;226;213:da=38;2;147;153;178"
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#6c7086"
 
+# Alt+arrows and Ctrl+arrows jump by word instead of printing ";3C" or ";5C"
+bindkey '^[[1;3C' forward-word
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+
 # fzf: Ctrl+R history, Ctrl+T files, Alt+C folders
 command -v fzf >/dev/null && source <(fzf --zsh)
 

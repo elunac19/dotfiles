@@ -63,10 +63,33 @@ Press q to leave. One topic only: term --manual fzf
     git lg             last 20 commits as a graph
 
 ## tmux (panes and sessions)
-    tmux               start a session
+    tmux-project       workspace for the current folder: work pane,
+                       terminal and a live commit graph (run again to return)
+    tmux-project ~/Projects/forge-ui    same, for another folder
+    tmux-project -d    create it without opening it
+    tmux               start a plain session
+    Ctrl+B, release, then the key. Plain Ctrl+B: with Shift, Alacritty
+    opens its own search bar. The mouse also works: click a pane.
     Ctrl+B then %      split left and right
     Ctrl+B then "      split top and bottom
     Ctrl+B then arrow  move between panes
     Ctrl+B then c      new window
-    Ctrl+B then d      leave the session running
+    Ctrl+B then n / p  next or previous window
+    Ctrl+B then 0 1 2  go to that window number
+    Ctrl+B then w      list all windows and panes to pick one
+    Ctrl+B then z      zoom the current pane to full screen (again to undo)
+
+    Resize a pane
+    drag the border    with the mouse (easiest)
+    Ctrl+B then Ctrl+arrow   one line or column at a time
+    Ctrl+B then Alt+arrow    five at a time
+
+    Leave and close
+    Ctrl+B then d      leave the session running in the background
     tmux attach        return to it
+    exit (or Ctrl+D)   close the current pane; the last pane closes the session
+    Ctrl+B then x      close the current pane (asks y to confirm)
+    Ctrl+B then &      close the current window (asks y to confirm)
+    tmux ls            list sessions
+    tmux kill-session -t NAME   close one workspace (all its panes)
+    tmux kill-server   close every session, from a plain terminal

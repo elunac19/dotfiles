@@ -73,6 +73,7 @@ else
   link alacritty/alacritty.toml "$HOME/.config/alacritty/alacritty.toml"
 fi
 link bin/term                 "$HOME/.local/bin/term"
+link bin/tmux-project         "$HOME/.local/bin/tmux-project"
 link claude/statusline.sh     "$HOME/.claude/statusline.sh"
 link claude/notify.sh         "$HOME/.claude/notify.sh"
 link claude/CLAUDE.md         "$HOME/.claude/CLAUDE.md"

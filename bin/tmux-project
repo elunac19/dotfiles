@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# tmux-project [-d] [folder]: open a tmux workspace for a project.
+#
+#   +----------------------+-------------+
+#   |                      | terminal    |
+#   | work here            | (server,    |
+#   |                      |  tests)     |
+#   |                      +-------------+
+#   |                      | git log     |
+#   +----------------------+-------------+
+#
+# Running it again for the same folder returns to the same session.
+# -d creates the session without attaching to it.
+set -euo pipefail
+
+detach=0
+if [ "${1:-}" = "-d" ]; then detach=1; shift; fi
+
+dir="$(cd "${1:-$PWD}" && pwd)"
+# tmux does not allow dots or colons in session names
+name="$(basename "$dir" | tr '.:' '__')"
+
+command -v tmux >/dev/null || { echo "tmux is not installed." >&2; exit 1; }
+
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+  tmux new-session -d -s "$name" -c "$dir" -n code
+  tmux split-window -h -l 40% -t "=$name:code" -c "$dir"
+  tmux split-window -v -l 40% -t "=$name:code.1" -c "$dir"
+  # Bottom right: the commit graph of every branch, refreshed every 5 seconds,
+  # cut to the pane height so the newest commits stay visible
+  tmux send-keys -t "=$name:code.2" \
+    'printf "\033[?7l"; while true; do clear; git log --graph --all --oneline --decorate --color=always 2>/dev/null | head -n $(( $(tput lines) - 1 )) || echo "not a git repository"; sleep 5; done' C-m
+  tmux select-pane -t "=$name:code.0"
+fi
+
+[ "$detach" = 1 ] && exit 0
+if [ -n "${TMUX:-}" ]; then
+  tmux switch-client -t "=$name"
+else
+  tmux attach-session -t "=$name"
+fi
